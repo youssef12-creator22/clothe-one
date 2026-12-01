@@ -39,22 +39,16 @@
         <h2>Nos <span>Collections</span></h2>
     </div>
     <div class="collection-choices">
-        <button class="collection-choice brand-choice" onclick="selectCollection('brand')">
-            <span class="collection-kicker">OFFICIAL COLLECTION</span>
-            <strong>BRAND CLOTHE</strong>
-            <span>Tailles S · M · L · XL · XXL</span>
-        </button>
-        <button class="collection-choice street-choice" onclick="selectCollection('streetwear')">
-            <span class="collection-kicker">UNIQUE PIECES</span>
-            <strong>STREETWEAR CLOTHE</strong>
-            <span>Fripe · Mesures détaillées</span>
+        <button class="collection-choice" onclick="selectCollection('all')">
+            <span class="collection-kicker">ONE COLLECTION</span>
+            <strong>FRIP CLOTH</strong>
+            <span>Tous les articles au même endroit</span>
         </button>
     </div>
 </section>
 
 <section class="shop-section" id="shop">
     <div class="section-heading">
-        <button class="back-collections" onclick="showCollections()">← Collections</button>
         <p class="subtitle">OUR COLLECTION</p>
         <h2>Nos <span>Vêtements</span></h2>
     </div>
@@ -141,10 +135,10 @@
                 <input id="productPrice" type="number" min="0" step="0.1" placeholder="Prix DT" required>
                 <label for="productDeliveryFee">Prix livraison DT (laisser vide = livraison gratuite)</label>
                 <input id="productDeliveryFee" type="number" min="0" step="0.1" placeholder="Livraison gratuite si vide">
-                <label for="productCategory">Collection</label>
+                <label for="productCategory">Type de taille (interne)</label>
                 <select id="productCategory" required>
-                    <option value="brand">Brand Clothe</option>
-                    <option value="streetwear">Streetwear Clothe</option>
+                    <option value="brand">Tailles standards (S, M, L, XL, XXL)</option>
+                    <option value="streetwear">Mesures libres / fripe</option>
                 </select>
                 <label for="productSize" id="productSizeLabel">Tailles (S, M, L, XL, XXL)</label>
                 <input id="productSize" placeholder="S, M, L, XL, XXL">
