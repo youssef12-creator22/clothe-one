@@ -9,7 +9,7 @@ let cart = [];
 let isAdmin = false;
 let viewerImages = [];
 let viewerIndex = 0;
-let selectedCollection = "brand";
+let selectedCollection = "all";
 
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -59,8 +59,8 @@ async function loadOrders() {
   updateStats();
 }
 
-function selectCollection(category) {
-  selectedCollection = category === 'streetwear' ? 'streetwear' : 'brand';
+function selectCollection() {
+  selectedCollection = "all";
   displayProducts();
   document.getElementById('shop').scrollIntoView({behavior:'smooth'});
 }
@@ -69,9 +69,9 @@ function showCollections() {
 }
 function displayProducts() {
   const container = document.getElementById('products');
-  const visibleProducts = products.filter(p => (p.category || 'brand') === selectedCollection);
+  const visibleProducts = products;
   const heading = document.querySelector('#shop .section-heading h2');
-  if (heading) heading.innerHTML = selectedCollection === 'brand' ? 'BRAND <span>CLOTHE</span>' : 'STREETWEAR <span>CLOTHE</span>' ;
+  if (heading) heading.innerHTML = 'FRIP <span>CLOTH</span>';
   if (!visibleProducts.length) {
     container.innerHTML = '<p style="text-align:center;grid-column:1/-1">Aucun produit dans cette collection pour le moment.</p>';
     return;
@@ -277,7 +277,7 @@ function displayManageProducts() {
   container.innerHTML=products.map((p,i)=>`
     <div class="manage-item">
       <img src="${safe(p.image)}" alt="${safe(p.name)}">
-      <strong>${safe(p.name)}</strong><p>${money(p.price)} DT — ${p.category==="brand" ? "Brand Clothe (S, M, L, XL, XXL)" : "Streetwear Clothe — "+safe(p.size)}</p>
+      <strong>${safe(p.name)}</strong><p>${money(p.price)} DT — ${p.category==="brand" ? "Tailles standards (S, M, L, XL, XXL)" : "Mesures libres : "+safe(p.size)}</p>
       <p>${p.sold?"VENDUE":"Disponible"}</p>
       <p>Livraison : ${p.delivery_fee>0 ? money(p.delivery_fee)+" DT" : "Gratuite"}</p>
       <p>${p.promo_price ? `Promotion : ${money(p.price)} DT → ${money(p.promo_price)} DT` : "Aucune promotion"}</p>
